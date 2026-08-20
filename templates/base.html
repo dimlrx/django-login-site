@@ -1,0 +1,35 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Django Website{% endblock %}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<nav class="navbar">
+<div class="container nav-content">
+<a href="{% url 'home' %}" class="logo">My Django Site</a>
+<div class="nav-links">
+<a href="{% url 'home' %}">Home</a>
+{% if user.is_authenticated %}
+<a href="{% url 'dashboard' %}">Dashboard</a>
+{% if user.is_staff %}<a href="/admin/">Admin</a>{% endif %}
+<form method="post" action="{% url 'logout' %}" class="logout-form">
+{% csrf_token %}<button type="submit" class="nav-button">Logout</button>
+</form>
+{% else %}
+<a href="{% url 'login' %}">Login</a>
+<a href="{% url 'register' %}" class="nav-button">Register</a>
+{% endif %}
+</div>
+</div>
+</nav>
+<main class="container">
+{% if messages %}<div class="messages">{% for message in messages %}<div class="message">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer><div class="container"><p>&copy; 2026 My Django Site</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - My Django Site{% endblock %}
+{% block content %}
+<div class="dashboard">
+<div class="dashboard-header"><h1>Welcome, {{ user.username }}!</h1><p>This is your private dashboard.</p></div>
+<div class="dashboard-grid">
+<div class="dashboard-card"><h2>Account Information</h2>
+<div class="account-info">
+<p><strong>Username:</strong> {{ user.username }}</p>
+<p><strong>Email:</strong> {{ user.email|default:"Not provided" }}</p>
+<p><strong>Joined:</strong> {{ user.date_joined|date:"F j, Y" }}</p>
+<p><strong>Staff:</strong> {% if user.is_staff %}Yes{% else %}No{% endif %}</p>
+</div></div>
+<div class="dashboard-card"><h2>Edit Profile</h2>
+<form method="post">{% csrf_token %}
+<div class="form-group"><label for="{{ form.bio.id_for_label }}">Bio</label>{{ form.bio }}
+{% if form.bio.errors %}<div class="field-error">{{ form.bio.errors }}</div>{% endif %}</div>
+<button type="submit" class="button">Save Profile</button>
+</form></div>
+</div></div>
+{% endblock %}
